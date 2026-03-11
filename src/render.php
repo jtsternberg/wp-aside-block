@@ -28,19 +28,20 @@ $maxw = (int) ( $attributes['maxWidthValue'] ?? 0 ) > 0
 
 $offset = jt_aside_css_len( $attributes['offsetValue'] ?? 0, $attributes['offsetUnit'] ?? 'px' );
 
-$mobile_behavior  = isset( $attributes['mobileBehavior'] ) ? sanitize_key( $attributes['mobileBehavior'] ) : 'inline';
-$mobile_breakpoint = isset( $attributes['mobileBreakpoint'] ) ? (int) $attributes['mobileBreakpoint'] : 782;
+$mobile_behavior   = isset( $attributes['mobileBehavior'] ) ? sanitize_key( $attributes['mobileBehavior'] ) : 'inline';
+$mobile_preset     = isset( $attributes['mobileBreakpointPreset'] ) ? sanitize_key( $attributes['mobileBreakpointPreset'] ) : '782';
+$mobile_breakpoint = in_array( $mobile_preset, array( '600', '768', '782', '960' ), true ) ? $mobile_preset : '782';
 
 $classes = array(
 	'is-variant-' . $variant,
 	'is-float-' . $float,
 	'is-mobile-' . $mobile_behavior,
+	'has-mobile-breakpoint-' . $mobile_breakpoint,
 );
 
 $style = array(
 	'--jt-aside-width:' . $width,
 	'--jt-aside-offset:' . $offset,
-	'--jt-aside-breakpoint:' . $mobile_breakpoint . 'px',
 );
 
 if ( $minw ) $style[] = '--jt-aside-min-width:' . $minw;

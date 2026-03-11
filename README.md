@@ -6,6 +6,7 @@ A Gutenberg container block that renders a semantic `<aside>` and supports:
 - Variant styles
 - Optional float left/right
 - Adjustable width, min/max width, and outer-side offset
+- Mobile breakpoint presets (600/768/782/960)
 - Core block supports (background/text color, spacing, typography)
 
 ## Install (dev)
@@ -16,8 +17,6 @@ A Gutenberg container block that renders a semantic `<aside>` and supports:
 3) Activate the plugin in wp-admin.
 4) Insert the “Aside” block.
 
-## Notes / TODO
-- Custom mobile breakpoint is stored and used for inline styles, but CSS media queries can't directly use custom properties.
-  If you want truly configurable breakpoints, we can:
-  - generate dynamic CSS via PHP (enqueue a small inline style per block instance), OR
-  - provide a few preset breakpoint choices (e.g. 600/768/782/960) and map to classes.
+## Notes
+- This plugin is built with `@wordpress/scripts`.
+- The block supports will give you Quote-like color/spacing/typography controls in the editor.

@@ -1,15 +1,7 @@
 .wp-block-jtsternberg-aside {
-	/* Subtle default appearance; users can override via block supports */
 	box-sizing: border-box;
 	padding: 1em;
 	border-left: 3px solid currentColor;
-
-	/* Use background color support when set; otherwise provide a gentle fallback */
-	background: var(--wp--preset--color--base, rgba(0,0,0,0.04));
-
-	/* Prevent very narrow float layouts from crushing content */
-	min-width: var(--jt-aside-min-width, auto);
-	max-width: var(--jt-aside-max-width, none);
 }
 
 /* Variants only influence accent color (border/text); actual bg/text can be overridden by supports */
@@ -22,6 +14,8 @@
 .wp-block-jtsternberg-aside.is-float-left,
 .wp-block-jtsternberg-aside.is-float-right {
 	width: var(--jt-aside-width, 280px);
+	min-width: var(--jt-aside-min-width, auto);
+	max-width: var(--jt-aside-max-width, none);
 }
 
 .wp-block-jtsternberg-aside.is-float-left {
@@ -39,9 +33,9 @@
 }
 
 /* Mobile behavior: turn float off and go inline full width */
-@media (max-width: 782px) {
-	.wp-block-jtsternberg-aside.is-mobile-inline.is-float-left,
-	.wp-block-jtsternberg-aside.is-mobile-inline.is-float-right {
+@media (max-width: 600px) {
+	.wp-block-jtsternberg-aside.has-mobile-breakpoint-600.is-mobile-inline.is-float-left,
+	.wp-block-jtsternberg-aside.has-mobile-breakpoint-600.is-mobile-inline.is-float-right {
 		float: none;
 		width: 100%;
 		max-width: none;
@@ -51,11 +45,38 @@
 	}
 }
 
-/* If user changes breakpoint, the PHP/JS sets --jt-aside-breakpoint. */
-@media (max-width: 99999px) {
-	/* This rule is overwritten below using the custom property via @media not possible.
-	   We handle custom breakpoint by including several common breakpoints? No.
-	   So: we use a pure-CSS approach in editor/front-end by applying a clamp-based layout?
-	   Instead, we keep 782px default in CSS and treat custom breakpoint as a "nice-to-have".
-	 */
+@media (max-width: 768px) {
+	.wp-block-jtsternberg-aside.has-mobile-breakpoint-768.is-mobile-inline.is-float-left,
+	.wp-block-jtsternberg-aside.has-mobile-breakpoint-768.is-mobile-inline.is-float-right {
+		float: none;
+		width: 100%;
+		max-width: none;
+		min-width: 0;
+		margin-left: 0;
+		margin-right: 0;
+	}
+}
+
+@media (max-width: 782px) {
+	.wp-block-jtsternberg-aside.has-mobile-breakpoint-782.is-mobile-inline.is-float-left,
+	.wp-block-jtsternberg-aside.has-mobile-breakpoint-782.is-mobile-inline.is-float-right {
+		float: none;
+		width: 100%;
+		max-width: none;
+		min-width: 0;
+		margin-left: 0;
+		margin-right: 0;
+	}
+}
+
+@media (max-width: 960px) {
+	.wp-block-jtsternberg-aside.has-mobile-breakpoint-960.is-mobile-inline.is-float-left,
+	.wp-block-jtsternberg-aside.has-mobile-breakpoint-960.is-mobile-inline.is-float-right {
+		float: none;
+		width: 100%;
+		max-width: none;
+		min-width: 0;
+		margin-left: 0;
+		margin-right: 0;
+	}
 }
