@@ -1,0 +1,4 @@
+/* Editor-only: show a clearer boundary when empty */
+.wp-block-jtsternberg-aside:empty {
+	min-height: 24px;
+}

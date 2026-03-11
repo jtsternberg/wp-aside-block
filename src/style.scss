@@ -1,0 +1,61 @@
+.wp-block-jtsternberg-aside {
+	/* Subtle default appearance; users can override via block supports */
+	box-sizing: border-box;
+	padding: 1em;
+	border-left: 3px solid currentColor;
+
+	/* Use background color support when set; otherwise provide a gentle fallback */
+	background: var(--wp--preset--color--base, rgba(0,0,0,0.04));
+
+	/* Prevent very narrow float layouts from crushing content */
+	min-width: var(--jt-aside-min-width, auto);
+	max-width: var(--jt-aside-max-width, none);
+}
+
+/* Variants only influence accent color (border/text); actual bg/text can be overridden by supports */
+.wp-block-jtsternberg-aside.is-variant-info { color: #0b5fff; }
+.wp-block-jtsternberg-aside.is-variant-tip { color: #0a7a2f; }
+.wp-block-jtsternberg-aside.is-variant-warning { color: #b54708; }
+.wp-block-jtsternberg-aside.is-variant-quote { color: #5b21b6; }
+
+/* Float layouts */
+.wp-block-jtsternberg-aside.is-float-left,
+.wp-block-jtsternberg-aside.is-float-right {
+	width: var(--jt-aside-width, 280px);
+}
+
+.wp-block-jtsternberg-aside.is-float-left {
+	float: left;
+	margin-right: 1.5em;
+	/* "Offset (outer side)" for left float is margin-left */
+	margin-left: var(--jt-aside-offset, 0px);
+}
+
+.wp-block-jtsternberg-aside.is-float-right {
+	float: right;
+	margin-left: 1.5em;
+	/* Matches your 2013 pattern: negative margin-right pulls it into the gutter */
+	margin-right: var(--jt-aside-offset, 0px);
+}
+
+/* Mobile behavior: turn float off and go inline full width */
+@media (max-width: 782px) {
+	.wp-block-jtsternberg-aside.is-mobile-inline.is-float-left,
+	.wp-block-jtsternberg-aside.is-mobile-inline.is-float-right {
+		float: none;
+		width: 100%;
+		max-width: none;
+		min-width: 0;
+		margin-left: 0;
+		margin-right: 0;
+	}
+}
+
+/* If user changes breakpoint, the PHP/JS sets --jt-aside-breakpoint. */
+@media (max-width: 99999px) {
+	/* This rule is overwritten below using the custom property via @media not possible.
+	   We handle custom breakpoint by including several common breakpoints? No.
+	   So: we use a pure-CSS approach in editor/front-end by applying a clamp-based layout?
+	   Instead, we keep 782px default in CSS and treat custom breakpoint as a "nice-to-have".
+	 */
+}

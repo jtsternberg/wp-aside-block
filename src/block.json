@@ -1,0 +1,51 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 2,
+  "name": "jtsternberg/aside",
+  "title": "Aside",
+  "category": "design",
+  "icon": "align-pull-right",
+  "description": "A semantic aside container with optional float, offset, width constraints, and variants.",
+  "textdomain": "wp-aside-block",
+  "supports": {
+    "anchor": true,
+    "align": ["wide", "full"],
+    "html": false,
+    "spacing": {
+      "padding": true,
+      "margin": true
+    },
+    "color": {
+      "background": true,
+      "text": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    }
+  },
+  "attributes": {
+    "variant": { "type": "string", "default": "default" },
+
+    "float": { "type": "string", "default": "none" },
+
+    "widthValue": { "type": "number", "default": 280 },
+    "widthUnit": { "type": "string", "default": "px" },
+
+    "minWidthValue": { "type": "number", "default": 0 },
+    "minWidthUnit": { "type": "string", "default": "px" },
+
+    "maxWidthValue": { "type": "number", "default": 0 },
+    "maxWidthUnit": { "type": "string", "default": "px" },
+
+    "offsetValue": { "type": "number", "default": -100 },
+    "offsetUnit": { "type": "string", "default": "px" },
+
+    "mobileBehavior": { "type": "string", "default": "inline" },
+    "mobileBreakpoint": { "type": "number", "default": 782 }
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "editorStyle": "file:./index.css",
+  "render": "file:./render.php"
+}
